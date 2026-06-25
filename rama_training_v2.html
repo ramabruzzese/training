@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-title" content="Training">
+<title>Training</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#0a0a0a!important;color-scheme:only dark;color:#f0f0f0;font-family:'DM Mono',monospace;max-width:430px;margin:0 auto;padding-bottom:90px}
+.hdr{background:#0a0a0a;border-bottom:1px solid #2a2a2a;padding:48px 20px 12px;position:sticky;top:0;z-index:50}
+.hdr-t{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#c8f135}
+.hdr-s{font-size:10px;color:#666;letter-spacing:.08em;margin-top:1px}
+.tabs{display:flex;gap:6px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;background:#0a0a0a;position:sticky;top:73px;z-index:49;border-bottom:1px solid #1e1e1e}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:6px 14px;border-radius:40px;font-size:11px;font-family:'DM Mono',monospace;font-weight:500;border:1px solid #2a2a2a;background:#141414;color:#666;cursor:pointer}
+.tab.on{color:#0a0a0a;border-color:transparent}
+.tab[data-d=push].on{background:#ff6b35}
+.tab[data-d=pull].on{background:#4da8f7}
+.tab[data-d=legs].on{background:#51cf66}
+.tab[data-d=upper].on{background:#cc5de8}
+.tab[data-d=nutri].on{background:#c8f135}
+.pg{display:none;padding:0 16px}
+.pg.on{display:block}
+.hero{padding:16px 0 10px;display:flex;align-items:baseline;gap:10px}
+.hn{font-family:'Syne',sans-serif;font-size:28px;font-weight:800}
+.hs{font-size:11px;color:#666}
+.prog{height:3px;background:#2a2a2a;border-radius:2px;margin:0 0 14px;overflow:hidden}
+.pf{height:100%;background:#c8f135;border-radius:2px;transition:width .3s;width:0}
+.slbl{font-size:10px;letter-spacing:.1em;color:#666;margin:0 0 8px;text-transform:uppercase}
+.warm{background:#141414;border:1px solid #2a2a2a;border-radius:10px;padding:12px 14px;margin-bottom:16px}
+.wt{font-size:10px;letter-spacing:.1em;color:#666;text-transform:uppercase;margin-bottom:8px}
+.wr{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #1e1e1e;font-size:12px;color:#f0f0f0}
+.wr:last-child{border:none}
+.dot{width:5px;height:5px;border-radius:50%;background:#c8f135;flex-shrink:0}
+.exc{background:#141414;border:1px solid #2a2a2a;border-radius:10px;margin-bottom:8px;overflow:hidden}
+.exh{display:flex;align-items:center;padding:12px 14px;gap:10px;cursor:pointer;user-select:none}
+.exn2{font-size:10px;color:#666;min-width:16px}
+.exi{flex:1}
+.exna{font-size:13px;font-weight:500;color:#f0f0f0;margin-bottom:2px}
+.exmu{font-size:11px;color:#666}
+.exbdg{font-size:11px;color:#c8f135;background:rgba(200,241,53,.1);padding:3px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.chv{font-size:11px;color:#666;transition:transform .2s;flex-shrink:0}
+.exb{display:none;padding:0 14px 12px;border-top:1px solid #2a2a2a}
+.exb.on{display:block}
+.extp{font-size:11px;color:#888;line-height:1.6;padding:10px 0 8px}
+.wlog{background:#1e1e1e;border:1px solid #2a2a2a;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.wlt{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.wll{font-size:10px;color:#666;letter-spacing:.06em}
+.wlh{font-size:10px;color:#555;font-style:italic;text-align:right;max-width:55%}
+.wrow{display:flex;align-items:center;gap:8px}
+.winp{background:#0a0a0a;border:1px solid #2a2a2a;border-radius:6px;color:#c8f135;font-family:'Syne',sans-serif;font-size:20px;font-weight:700;width:85px;padding:6px 10px;outline:none;-webkit-appearance:none}
+.winp:focus{border-color:#c8f135}
+.wu{font-size:13px;color:#666}
+.wbs{display:flex;gap:5px;margin-left:auto}
+.wb{width:34px;height:34px;border-radius:6px;border:1px solid #2a2a2a;background:#141414;color:#f0f0f0;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.wb:active{background:#c8f135;color:#0a0a0a}
+.whst{margin-top:6px}
+.whl{font-size:10px;color:#555;letter-spacing:.06em;margin-bottom:3px}
+.whcs{display:flex;gap:5px;flex-wrap:wrap}
+.whc{font-size:10px;background:#0a0a0a;border:1px solid #2a2a2a;border-radius:5px;padding:2px 7px;color:#666}
+.whc.lat{border-color:rgba(200,241,53,.4);color:#c8f135}
+.ytl{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#4da8f7;text-decoration:none;padding:5px 10px;border:1px solid rgba(77,168,247,.3);border-radius:7px;margin-bottom:10px}
+.stlbl{font-size:10px;color:#666;margin-bottom:6px}
+.strow{display:flex;gap:6px;flex-wrap:wrap}
+.sbt{width:38px;height:38px;border-radius:7px;border:1px solid #2a2a2a;background:#1e1e1e;color:#666;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:'DM Mono',monospace}
+.sbt.done{background:#c8f135;border-color:#c8f135;color:#0a0a0a;font-weight:500}
+.cc{background:#141414;border:1px solid #2a2a2a;border-radius:10px;padding:12px 14px}
+.cr{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #2a2a2a;font-size:12px}
+.cr:last-child{border:none}
+.cs{font-size:11px;color:#c8f135}
+.tmr{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#141414;border:1px solid #c8f135;border-radius:14px;padding:10px 18px;z-index:200;text-align:center;min-width:140px;display:none;box-shadow:0 0 30px rgba(200,241,53,.1)}
+.tmr.on{display:block}
+.tc{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:#c8f135;line-height:1}
+.tl{font-size:10px;color:#666;letter-spacing:.1em;margin-top:1px}
+.tsk{font-size:10px;color:#666;margin-top:5px;cursor:pointer;text-decoration:underline}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;background:#0a0a0a;border-top:1px solid #2a2a2a;display:flex;padding:10px 0 20px;justify-content:center;gap:6px;z-index:50}
+.nd{width:7px;height:7px;border-radius:50%;background:#2a2a2a;cursor:pointer;transition:all .2s}
+.nd.on{background:#c8f135;width:22px;border-radius:4px}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.nc{background:#141414;border:1px solid #2a2a2a;border-radius:10px;padding:12px 14px}
+.nl{font-size:10px;color:#666;margin-bottom:3px}
+.nv{font-family:'Syne',sans-serif;font-size:22px;font-weight:800}
+.nu{font-size:12px;color:#666}
+</style>
+</head>
+<body style="background:#0a0a0a!important">
+<div class="hdr">
+  <div class="hdr-t">TRAINING</div>
+  <div class="hdr-s">RAMA · HYPERTROPHY PLAN · 4 DAYS</div>
+</div>
+<div class="tabs" id="tabs">
+  <div class="tab on" data-d="push">LUN · Push</div>
+  <div class="tab" data-d="pull">MAR · Pull</div>
+  <div class="tab" data-d="legs">JUE · Legs</div>
+  <div class="tab" data-d="upper">VIE · Upper</div>
+  <div class="tab" data-d="nutri">Nutrición</div>
+</div>
+
+<!-- PUSH -->
+<div class="pg on" id="pg-push">
+  <div class="hero"><div class="hn" style="color:#ff6b35">PUSH</div><div class="hs">Pecho · Hombros · Tríceps</div></div>
+  <div class="prog"><div class="pf" id="pf-push"></div></div>
+  <div class="warm">
+    <div class="wt">⚡ Entrada en calor — 8 min</div>
+    <div class="wr"><span class="dot"></span>5 min bicicleta/cinta ritmo suave</div>
+    <div class="wr"><span class="dot"></span>10 círculos de hombro adelante y atrás</div>
+    <div class="wr"><span class="dot"></span>10 flexiones de piso</div>
+    <div class="wr"><span class="dot"></span>Serie de calentamiento con 50% del peso en press de banca</div>
+  </div>
+  <div class="slbl">Ejercicios</div>
+  <div id="xl-push"></div>
+  <div class="slbl" style="margin-top:14px">Core</div>
+  <div class="cc">
+    <div class="cr"><span>Plancha frontal</span><span class="cs">3 × 45 seg</span></div>
+    <div class="cr"><span>Plancha lateral</span><span class="cs">2 × 30 seg c/lado</span></div>
+  </div>
+</div>
+
+<!-- PULL -->
+<div class="pg" id="pg-pull">
+  <div class="hero"><div class="hn" style="color:#4da8f7">PULL</div><div class="hs">Espalda · Bíceps</div></div>
+  <div class="prog"><div class="pf" id="pf-pull"></div></div>
+  <div class="warm">
+    <div class="wt">⚡ Entrada en calor — 8 min</div>
+    <div class="wr"><span class="dot"></span>5 min bicicleta/cinta ritmo suave</div>
+    <div class="wr"><span class="dot"></span>10 rotaciones de hombro con banda o en polea</div>
+    <div class="wr"><span class="dot"></span>10 dominadas con banda elástica o jalón liviano</div>
+    <div class="wr"><span class="dot"></span>Serie de calentamiento con 50% del peso en remo</div>
+  </div>
+  <div class="slbl">Ejercicios</div>
+  <div id="xl-pull"></div>
+  <div class="slbl" style="margin-top:14px">Core</div>
+  <div class="cc">
+    <div class="cr"><span>Levantamiento de piernas en barra</span><span class="cs">3 × 12</span></div>
+    <div class="cr"><span>Rueda abdominal</span><span class="cs">3 × 10</span></div>
+  </div>
+</div>
+
+<!-- LEGS -->
+<div class="pg" id="pg-legs">
+  <div class="hero"><div class="hn" style="color:#51cf66">LEGS</div><div class="hs">Glúteos · Isquios · Cuádriceps</div></div>
+  <div class="prog"><div class="pf" id="pf-legs"></div></div>
+  <div class="warm">
+    <div class="wt">⚡ Entrada en calor — 8 min</div>
+    <div class="wr"><span class="dot"></span>5 min bicicleta ritmo suave</div>
+    <div class="wr"><span class="dot"></span>10 rotaciones de cadera por lado</div>
+    <div class="wr"><span class="dot"></span>10 puentes de glúteo en el piso</div>
+    <div class="wr"><span class="dot"></span>Serie de calentamiento en prensa con 50% del peso</div>
+  </div>
+  <div class="slbl">Ejercicios</div>
+  <div id="xl-legs"></div>
+  <div class="slbl" style="margin-top:14px">Core — amigable para ciático</div>
+  <div class="cc">
+    <div class="cr"><span>Dead bug</span><span class="cs">3 × 10 c/lado</span></div>
+    <div class="cr"><span>Plancha frontal</span><span class="cs">2 × 40 seg</span></div>
+  </div>
+</div>
+
+<!-- UPPER -->
+<div class="pg" id="pg-upper">
+  <div class="hero"><div class="hn" style="color:#cc5de8">UPPER</div><div class="hs">Tren superior · Volumen</div></div>
+  <div class="prog"><div class="pf" id="pf-upper"></div></div>
+  <div class="warm">
+    <div class="wt">⚡ Entrada en calor — 8 min</div>
+    <div class="wr"><span class="dot"></span>5 min bicicleta/cinta ritmo suave</div>
+    <div class="wr"><span class="dot"></span>10 círculos de hombro + 10 rotaciones</div>
+    <div class="wr"><span class="dot"></span>5 flexiones de piso + 5 jalones livianos</div>
+    <div class="wr"><span class="dot"></span>Serie de calentamiento con 50% en el primer ejercicio</div>
+  </div>
+  <div class="slbl">Ejercicios</div>
+  <div id="xl-upper"></div>
+  <div class="slbl" style="margin-top:14px">Core</div>
+  <div class="cc">
+    <div class="cr"><span>Levantamiento de piernas en barra</span><span class="cs">3 × 12</span></div>
+    <div class="cr"><span>Plancha frontal</span><span class="cs">2 × 45 seg</span></div>
+  </div>
+</div>
+
+<!-- NUTRI -->
+<div class="pg" id="pg-nutri">
+  <div class="hero"><div class="hn" style="color:#c8f135">NUTRI</div><div class="hs">1.80m · 77.5kg · Objetivo masa</div></div>
+  <div class="slbl">Macros diarios</div>
+  <div class="ngrid">
+    <div class="nc"><div class="nl">CALORÍAS</div><div class="nv" style="color:#c8f135">3050<span class="nu"> kcal</span></div></div>
+    <div class="nc"><div class="nl">PROTEÍNA</div><div class="nv" style="color:#ff6b35">155<span class="nu"> g</span></div></div>
+    <div class="nc"><div class="nl">CARBOHIDRATOS</div><div class="nv" style="color:#4da8f7">360<span class="nu"> g</span></div></div>
+    <div class="nc"><div class="nl">GRASAS</div><div class="nv" style="color:#51cf66">82<span class="nu"> g</span></div></div>
+  </div>
+  <div class="slbl">Plan de comidas</div>
+  <div class="exc"><div class="exh" onclick="tx(this,'nb0')"><span class="exn2">🌅</span><div class="exi"><div class="exna">Desayuno</div><div class="exmu">~700 kcal · ~35g proteína</div></div><span class="chv">▾</span></div><div class="exb" id="nb0"><div class="extp">4 huevos revueltos · 2 tostadas integrales · 1 fruta · café o mate</div></div></div>
+  <div class="exc"><div class="exh" onclick="tx(this,'nb1')"><span class="exn2">☀️</span><div class="exi"><div class="exna">Almuerzo</div><div class="exmu">~900 kcal · ~50g proteína</div></div><span class="chv">▾</span></div><div class="exb" id="nb1"><div class="extp">200g carne/pollo/pescado · arroz o papa · verdura · aceite de oliva</div></div></div>
+  <div class="exc"><div class="exh" onclick="tx(this,'nb2')"><span class="exn2">⚡</span><div class="exi"><div class="exna">Pre-entreno</div><div class="exmu">~350 kcal · ~15g proteína</div></div><span class="chv">▾</span></div><div class="exb" id="nb2"><div class="extp">Banana + yogur griego · o pan con mantequilla de maní · 30–60 min antes</div></div></div>
+  <div class="exc"><div class="exh" onclick="tx(this,'nb3')"><span class="exn2">🌙</span><div class="exi"><div class="exna">Cena</div><div class="exmu">~850 kcal · ~45g proteína</div></div><span class="chv">▾</span></div><div class="exb" id="nb3"><div class="extp">200g de proteína · carbohidrato (arroz, pasta, pan) · verdura · aceite de oliva</div></div></div>
+  <div class="exc"><div class="exh" onclick="tx(this,'nb4')"><span class="exn2">🌛</span><div class="exi"><div class="exna">Snack nocturno</div><div class="exmu">~250 kcal · ~20g proteína</div></div><span class="chv">▾</span></div><div class="exb" id="nb4"><div class="extp">Yogur griego o cottage con frutos secos — proteína lenta mientras dormís.</div></div></div>
+  <div class="slbl" style="margin-top:14px">Suplemento</div>
+  <div class="cc">
+    <div class="cr"><span>Creatina monohidrato</span><span class="cs">5g / día</span></div>
+    <div class="cr" style="font-size:11px;color:#666;border:none"><span>Todos los días, no importa si entrenás o no.</span></div>
+  </div>
+  <div class="slbl" style="margin-top:14px">Regla de ajuste</div>
+  <div class="warm">
+    <div class="wr"><span class="dot"></span>Pesate 1 vez por semana, mañana, ayunas, después del baño</div>
+    <div class="wr"><span class="dot"></span>Si en 3 semanas el peso no sube → sumás 200 kcal al día</div>
+    <div class="wr"><span class="dot"></span>Si subís más de 1kg por semana → bajás 200 kcal</div>
+    <div class="wr"><span class="dot"></span>Objetivo: subir 0.25–0.5kg por semana</div>
+  </div>
+</div>
+
+<div class="tmr" id="tmr">
+  <div class="tc" id="tc">90</div>
+  <div class="tl">DESCANSO</div>
+  <div class="tsk" onclick="stopT()">saltar</div>
+</div>
+
+<div class="nav" id="nav">
+  <div class="nd on" data-d="push"></div>
+  <div class="nd" data-d="pull"></div>
+  <div class="nd" data-d="legs"></div>
+  <div class="nd" data-d="upper"></div>
+  <div class="nd" data-d="nutri"></div>
+</div>
+
+<script>
+var EX={
+push:[
+  {n:'Press de banca con barra',m:'Pectoral · tríceps · deltoides anterior',s:'4×6',h:'Empezá con 50–60kg',t:'Espalda pegada al banco. Barra baja controlada hasta rozar el pecho, subís explosivo. Serie de calentamiento siempre.',u:'https://www.youtube.com/watch?v=0GAdHFvfp3k',r:120},
+  {n:'Press militar con mancuernas',m:'Deltoides · tríceps · trapecio',s:'3×8',h:'Empezá con 16–18kg c/mano',t:'Mancuernas a la altura de los hombros, palmas al frente. Subís hasta arriba sin chocarlas.',u:'https://www.youtube.com/watch?v=oI3kX7cclb4',r:90},
+  {n:'Press inclinado con mancuerna',m:'Pectoral superior · deltoides anterior',s:'3×10',h:'Empezá con 16–20kg c/mano',t:'Banco a 30–45°. Da volumen a la parte alta del pecho.',u:'https://www.youtube.com/watch?v=0GAdHFvfp3k',r:90},
+  {n:'Elevaciones laterales',m:'Deltoides lateral',s:'4×12',h:'Empezá con 10–12kg',t:'Brazos ligeramente flexionados. Subís hasta la altura del hombro, bajás lento en 3 seg.',u:'https://www.youtube.com/watch?v=o5M9RZ-vWrc',r:60},
+  {n:'Tríceps con polea',m:'Tríceps braquial',s:'3×12',h:'Empezá con 25–30kg en la pila',t:'Codos pegados al cuerpo durante todo el movimiento.',u:'https://www.youtube.com/watch?v=uALcooLa5Vs',r:60},
+  {n:'Fondo de tríceps',m:'Tríceps · pectoral inferior',s:'3×10',h:'Peso corporal. Si es fácil, agregás lastre.',t:'Torso vertical = más tríceps. Bajás hasta los 90° en el codo.',u:'https://www.youtube.com/watch?v=uALcooLa5Vs',r:60}
+],
+pull:[
+  {n:'Dominadas',m:'Dorsal ancho · bíceps · romboides',s:'4×6',h:'Peso corporal. Agregás lastre cuando salgan fácil.',t:'Bajás hasta los brazos completamente extendidos. Subís sin balancearte.',u:'https://www.youtube.com/watch?v=1s6Bwx6GchI',r:120},
+  {n:'Remo con mancuerna a una mano',m:'Dorsal · romboides · trapecio medio',s:'4×6',h:'Empezá con 24–28kg',t:'Rodilla y mano del mismo lado en el banco. Espalda recta. La mancuerna sube hacia la cadera.',u:'https://www.youtube.com/watch?v=QdlygCkqMkM',r:120},
+  {n:'Jalón al pecho',m:'Dorsal ancho · bíceps',s:'3×10',h:'Empezá con 50–55kg en la pila',t:'Agarre un poco más ancho que los hombros. La barra baja hasta el pecho. Codos abajo y adentro.',u:'https://www.youtube.com/watch?v=x2Y6Mb41zjY',r:90},
+  {n:'Remo sentado con cable',m:'Dorsal · romboides · bíceps',s:'3×12',h:'Empezá con 50–60kg',t:'Tirás hacia el abdomen, apretás la espalda atrás. No te balancees.',u:'https://www.youtube.com/watch?v=k9R2YPcuWbE',r:75},
+  {n:'Tirón a la cara',m:'Deltoides posterior · manguito rotador',s:'3×15',h:'10–15kg. Es salud del hombro, no fuerza.',t:'Cable a la altura de los ojos. Tirás hacia la cara separando los codos.',u:'https://www.youtube.com/watch?v=k9R2YPcuWbE',r:60},
+  {n:'Curl de bíceps con barra',m:'Bíceps braquial',s:'3×10',h:'Barra + 7.5kg x lado',t:'Codos pegados al cuerpo. Subís en 1 seg, bajás en 2–3 seg. Sin balancear el torso.',u:'https://www.youtube.com/watch?v=1s6Bwx6GchI',r:60}
+],
+legs:[
+  {n:'Prensa con pies altos',m:'Glúteos · isquiotibiales · cuádriceps',s:'4×10',h:'Empezá con 80–100kg',t:'Pies arriba en el plato = menos rótula, más glúteo e isquio.',u:'https://www.youtube.com/watch?v=2DVaazHpotc',r:120},
+  {n:'Hip thrust con barra',m:'Glúteo mayor · isquiotibiales',s:'4×10',h:'Empezá con 40–60kg. Toalla entre barra y cadera.',t:'Espalda apoyada en el banco. Apretás los glúteos arriba al máximo.',u:'https://www.youtube.com/watch?v=3aTb9Megbuo',r:90},
+  {n:'Peso muerto a una pierna (mancuerna)',m:'Isquiotibiales · glúteo · equilibrio',s:'3×10 c/lado',h:'Empezá con 16–20kg',t:'Espalda recta. Si el ciático está activo, lo saltás.',u:'https://www.youtube.com/watch?v=2DVaazHpotc',r:90},
+  {n:'Curl femoral tumbado',m:'Isquiotibiales',s:'3×12',h:'Peso que cueste en las últimas 3 reps',t:'Caderas pegadas al banco todo el tiempo. Bajás lento (3 segundos).',u:'https://www.youtube.com/watch?v=2DVaazHpotc',r:75},
+  {n:'Abducción en máquina',m:'Glúteo medio · estabilizadores de rodilla',s:'3×15',h:'Peso moderado',t:'Abre las piernas contra la resistencia. Estabiliza la cadera y protege la rodilla.',u:'https://www.youtube.com/watch?v=HuulIq7y_zI',r:60},
+  {n:'Paseo del granjero',m:'Core · trapecio · agarre · estabilidad',s:'3×40m',h:'24kg c/mano',t:'Espalda recta, pasos firmes. Simple pero brutal para el core y el trapecio.',u:'https://www.youtube.com/watch?v=VBhFIZWMKUs',r:90}
+],
+upper:[
+  {n:'Press inclinado con mancuerna',m:'Pectoral superior · deltoides anterior',s:'4×10',h:'Mismo peso que el lunes o menos',t:'Segunda sesión de pecho. Con mancuernas tenés más rango de movimiento.',u:'https://www.youtube.com/watch?v=0GAdHFvfp3k',r:90},
+  {n:'Remo inclinado con apoyo de pecho',m:'Dorsal · romboides · bíceps',s:'4×10',h:'Empezá con 20–24kg c/mano',t:'El apoyo en el pecho elimina el balanceo del torso. Toda la carga va a la espalda.',u:'https://www.youtube.com/watch?v=QdlygCkqMkM',r:90},
+  {n:'Curl de bíceps con mancuerna',m:'Bíceps braquial · braquial',s:'3×12',h:'Mancuernas de 16kg como punto de partida',t:'Alternado. En la cima girás la muñeca hacia afuera para maximizar la contracción.',u:'https://www.youtube.com/watch?v=1s6Bwx6GchI',r:60},
+  {n:'Elevaciones laterales',m:'Deltoides lateral',s:'3×15',h:'Igual que el lunes o un poco menos',t:'Segunda sesión de hombros. El músculo que más cambia el aspecto visual.',u:'https://www.youtube.com/watch?v=o5M9RZ-vWrc',r:60},
+  {n:'Tríceps con polea',m:'Tríceps braquial',s:'3×15',h:'Igual que el lunes. Más reps, mismo peso.',t:'El tríceps es 2/3 del brazo. Extensión completa en cada rep.',u:'https://www.youtube.com/watch?v=uALcooLa5Vs',r:60},
+  {n:'Levantamiento de piernas en barra',m:'Core · recto abdominal · flexores de cadera',s:'3×12',h:'Peso corporal. Sin balancearte.',t:'Colgado de la barra. Subís las piernas rectas o levemente flexionadas.',u:'https://www.youtube.com/watch?v=x2Y6Mb41zjY',r:60}
+]};
+
+var SS={push:{},pull:{},legs:{},upper:{}};
+var tiv=null,tsecs=0;
+
+function gw(d,i){try{return localStorage.getItem('rw_'+d+'_'+i)||''}catch(e){return''}}
+function gh(d,i){try{return JSON.parse(localStorage.getItem('rh_'+d+'_'+i))||[]}catch(e){return[]}}
+function svw(d,i,v){if(!v)return;try{localStorage.setItem('rw_'+d+'_'+i,v);var h=gh(d,i),e=v+'kg';if(h[h.length-1]!==e){h.push(e);if(h.length>5)h.shift();localStorage.setItem('rh_'+d+'_'+i,JSON.stringify(h))}rnh(d,i)}catch(e){}}
+function rnh(d,i){var h=gh(d,i),el=document.getElementById('hist-'+d+'-'+i);if(!el)return;if(!h.length){el.innerHTML='';return}el.innerHTML='<div class="whl">HISTORIAL</div><div class="whcs">'+h.map(function(x,j){return'<span class="whc'+(j===h.length-1?' lat':'')+'">'+x+'</span>'}).join('')+'</div>'}
+function aw(d,i,delta){var inp=document.getElementById('wi-'+d+'-'+i);if(!inp)return;var v=Math.max(0,(parseFloat(inp.value)||0)+delta);inp.value=v%1===0?v:v.toFixed(1);svw(d,i,inp.value)}
+
+function build(day){
+  var c=document.getElementById('xl-'+day);
+  if(!c)return;
+  c.innerHTML='';
+  EX[day].forEach(function(ex,i){
+    var tot=parseInt(ex.s)||0;
+    var sbts='';
+    for(var s=0;s<tot;s++)sbts+='<button class="sbt" id="sb-'+day+'-'+i+'-'+s+'" onclick="tset(\''+day+'\','+i+','+s+','+ex.r+')">'+(s+1)+'</button>';
+    var w=gw(day,i);
+    var html='<div class="exh" onclick="tx(this,\'xb-'+day+'-'+i+'\')">';
+    html+='<span class="exn2">0'+(i+1)+'</span>';
+    html+='<div class="exi"><div class="exna">'+ex.n+'</div><div class="exmu">'+ex.m+'</div></div>';
+    html+='<span class="exbdg">'+ex.s+'</span><span class="chv">▾</span></div>';
+    html+='<div class="exb" id="xb-'+day+'-'+i+'">';
+    html+='<div class="extp">'+ex.t+'</div>';
+    html+='<div class="wlog"><div class="wlt"><span class="wll">MI PESO</span><span class="wlh">'+ex.h+'</span></div>';
+    html+='<div class="wrow"><input class="winp" id="wi-'+day+'-'+i+'" type="number" inputmode="decimal" placeholder="—" value="'+w+'" onchange="svw(\''+day+'\','+i+',this.value)"/>';
+    html+='<span class="wu">kg</span><div class="wbs"><button class="wb" onclick="aw(\''+day+'\','+i+',-2.5)">−</button><button class="wb" onclick="aw(\''+day+'\','+i+',2.5)">+</button></div></div>';
+    html+='<div class="whst" id="hist-'+day+'-'+i+'"></div></div>';
+    html+='<a class="ytl" href="'+ex.u+'" target="_blank">▶ Ver técnica en YouTube</a>';
+    html+='<div class="stlbl">Marcá cada serie — arranca el descanso</div><div class="strow">'+sbts+'</div>';
+    html+='</div>';
+    var div=document.createElement('div');
+    div.className='exc';
+    div.innerHTML=html;
+    c.appendChild(div);
+    rnh(day,i);
+  });
+}
+
+function tx(hdr,id){
+  var b=document.getElementById(id);
+  if(!b)return;
+  var o=b.classList.contains('on');
+  b.classList.toggle('on',!o);
+  var chv=hdr.querySelector('.chv');
+  if(chv)chv.style.transform=o?'':'rotate(180deg)';
+}
+
+function tset(day,ei,si,rest){
+  var k=ei+'-'+si,btn=document.getElementById('sb-'+day+'-'+ei+'-'+si);
+  var done=SS[day][k];
+  SS[day][k]=!done;
+  btn.classList.toggle('done',!done);
+  if(!done)startT(rest);
+  var tot=EX[day].reduce(function(a,e){return a+(parseInt(e.s)||0)},0);
+  var dn=Object.values(SS[day]).filter(Boolean).length;
+  var pf=document.getElementById('pf-'+day);
+  if(pf)pf.style.width=Math.round(dn/tot*100)+'%';
+}
+
+function startT(s){
+  stopT();tsecs=s;
+  var el=document.getElementById('tmr'),c=document.getElementById('tc');
+  el.classList.add('on');c.textContent=tsecs;
+  tiv=setInterval(function(){tsecs--;c.textContent=tsecs;if(tsecs<=0)stopT()},1000);
+}
+function stopT(){clearInterval(tiv);document.getElementById('tmr').classList.remove('on')}
+
+function sw(day){
+  document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('on')});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});
+  document.querySelectorAll('.nd').forEach(function(d){d.classList.remove('on')});
+  document.getElementById('pg-'+day).classList.add('on');
+  document.querySelector('.tab[data-d='+day+']').classList.add('on');
+  document.querySelector('.nd[data-d='+day+']').classList.add('on');
+  window.scrollTo(0,0);
+}
+
+document.getElementById('tabs').addEventListener('click',function(e){
+  var t=e.target.closest('.tab');if(t)sw(t.dataset.d);
+});
+document.getElementById('nav').addEventListener('click',function(e){
+  var d=e.target.closest('.nd');if(d)sw(d.dataset.d);
+});
+
+['push','pull','legs','upper'].forEach(function(d){build(d)});
+</script>
+</body>
+</html>
